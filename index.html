@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Susan Leigh Bryson | Hispanic Linguistics &amp; Acoustic Phonetics</title>
+  <meta name="description" content="Academic portfolio of Susan Leigh Bryson, Ph.D. Candidate in Hispanic Linguistics at Florida State University." />
+
+  <!-- Google Fonts: Cormorant Garamond, Pinyon Script, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#101014',
+            charcoal: '#191923',
+            slateDark: '#272735',
+            lavenderPaper: '#F7F6FC',
+            neonPink: '#FF35B8',
+            neonOrange: '#FF5C35',
+            neonYellow: '#FFE600',
+            neonGreen: '#45FF75',
+            neonCyan: '#00E5FF',
+            neonViolet: '#6F63FF',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Pinyon Script"', 'cursive'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #101014;
+      --bg-charcoal: #191923;
+      --bg-slate: #272735;
+      --neon-pink: #FF35B8;
+      --neon-cyan: #00E5FF;
+      --neon-violet: #6F63FF;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F4F4F8;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101014;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272735;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6F63FF;
+    }
+
+    /* Restrained Oval Portrait Frame */
+    .oval-portrait-wrapper {
+      border-radius: 50% / 44%;
+      position: relative;
+    }
+
+    /* Smooth View Transitions */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .page-view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid #00E5FF;
+      outline-offset: 3px;
+    }
+
+    /* Clean Editorial Placeholder Labels */
+    .placeholder-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      border: 1px dashed rgba(0, 229, 255, 0.45);
+      color: #00E5FF;
+    }
+    .placeholder-tag-light {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      border: 1px dashed #6F63FF;
+      color: #483DC7;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-neonPink/25 selection:text-white">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-neonCyan focus:text-obsidian focus:font-medium focus:rounded-md">
+    Skip to main content
+  </a>
+
+  <!-- COMPACT TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Signature Name Lockup -->
+        <button onclick="navigateTo('home')" class="group text-left focus:outline-none" aria-label="Susan Leigh Bryson Home">
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-script text-2xl sm:text-3xl text-white group-hover:text-neonCyan transition-colors">
+              Susan Leigh
+            </span>
+            <span class="font-serif text-lg sm:text-xl font-medium tracking-tight text-white/95">
+              Bryson
+            </span>
+          </div>
+          <!-- Thin, understated acoustic signature line -->
+          <svg class="w-36 h-2 -mt-0.5 overflow-visible" viewBox="0 0 180 10" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navWaveGrad" x1="0" y1="5" x2="180" y2="5" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF35B8" />
+                <stop offset="35%" stop-color="#FFE600" />
+                <stop offset="70%" stop-color="#00E5FF" />
+                <stop offset="100%" stop-color="#6F63FF" />
+              </linearGradient>
+            </defs>
+            <path d="M0 5 L34 5 L38 2 L41 8 L44 1 L47 9 L50 3 L53 7 L56 5 L180 5" stroke="url(#navWaveGrad)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <!-- Clean 7-Item Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 lg:gap-8">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link text-sm font-medium text-white border-b border-neonCyan pb-1 transition-colors">Home</button>
+          <button data-nav="research" onclick="navigateTo('research')" class="nav-link text-sm font-normal text-white/70 hover:text-white pb-1 transition-colors">Research</button>
+          <button data-nav="publications" onclick="navigateTo('publications')" class="nav-link text-sm font-normal text-white/70 hover:text-white pb-1 transition-colors">Publications</button>
+          <button data-nav="teaching" onclick="navigateTo('teaching')" class="nav-link text-sm font-normal text-white/70 hover:text-white pb-1 transition-colors">Teaching</button>
+          <button data-nav="cv" onclick="navigateTo('cv')" class="nav-link text-sm font-normal text-white/70 hover:text-white pb-1 transition-colors">CV</button>
+          <button data-nav="media" onclick="navigateTo('media')" class="nav-link text-sm font-normal text-white/70 hover:text-white pb-1 transition-colors">Media</button>
+          <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link text-sm font-normal text-white/70 hover:text-white pb-1 transition-colors">Contact</button>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden p-2 rounded-md text-white/85 hover:text-white" aria-label="Toggle navigation menu">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden bg-charcoal border-b border-white/10 px-5 pt-2 pb-5 space-y-1">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="nav-link block w-full text-left py-2.5 text-sm font-medium text-white">Home</button>
+      <button data-nav="research" onclick="navigateTo('research'); toggleMobileMenu(false)" class="nav-link block w-full text-left py-2.5 text-sm text-white/75 hover:text-white">Research</button>
+      <button data-nav="publications" onclick="navigateTo('publications'); toggleMobileMenu(false)" class="nav-link block w-full text-left py-2.5 text-sm text-white/75 hover:text-white">Publications</button>
+      <button data-nav="teaching" onclick="navigateTo('teaching'); toggleMobileMenu(false)" class="nav-link block w-full text-left py-2.5 text-sm text-white/75 hover:text-white">Teaching</button>
+      <button data-nav="cv" onclick="navigateTo('cv'); toggleMobileMenu(false)" class="nav-link block w-full text-left py-2.5 text-sm text-white/75 hover:text-white">CV</button>
+      <button data-nav="media" onclick="navigateTo('media'); toggleMobileMenu(false)" class="nav-link block w-full text-left py-2.5 text-sm text-white/75 hover:text-white">Media</button>
+      <button data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu(false)" class="nav-link block w-full text-left py-2.5 text-sm text-white/75 hover:text-white">Contact</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="flex-grow">
+
+    <!-- =================================================================== -->
+    <!-- 1. HOME VIEW                                                        -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="page-view active" aria-labelledby="home-hero-heading">
+      
+      <!-- Restrained, Portrait-Led Editorial Hero -->
+      <div class="bg-obsidian py-16 sm:py-24 lg:py-28">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+            
+            <!-- Left Column: Name, Identity, One Sentence, Single CTA -->
+            <div class="lg:col-span-7 space-y-6">
+              <p class="font-mono text-xs tracking-wider uppercase text-white/60">
+                Ph.D. Candidate in Hispanic Linguistics · Florida State University
+              </p>
+
+              <!-- Balanced Cursive + Serif Name Treatment -->
+              <div>
+                <h1 id="home-hero-heading" class="text-white leading-tight">
+                  <span class="block font-script text-5xl sm:text-6xl text-white font-normal -mb-1">
+                    Susan Leigh
+                  </span>
+                  <span class="block font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white">
+                    Bryson
+                  </span>
+                </h1>
+
+                <!-- Thin, Clean Acoustic Signature Line -->
+                <div class="pt-3 max-w-xs" aria-hidden="true">
+                  <svg class="w-full h-5 overflow-visible" viewBox="0 0 300 20" fill="none">
+                    <defs>
+                      <linearGradient id="heroSignatureSpectrum" x1="0" y1="10" x2="300" y2="10" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FF35B8" />
+                        <stop offset="30%" stop-color="#FF5C35" />
+                        <stop offset="55%" stop-color="#FFE600" />
+                        <stop offset="80%" stop-color="#00E5FF" />
+                        <stop offset="100%" stop-color="#6F63FF" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 10 C12 3, 18 17, 30 10 C42 3, 48 17, 60 10 C72 4, 78 16, 90 10 L104 10 L108 4 L111 16 L115 10 L132 10 L135 6 L138 14 L141 10 L300 10" stroke="url(#heroSignatureSpectrum)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Concise Professional Identity -->
+              <p class="font-serif italic text-xl sm:text-2xl text-white/90">
+                Spanish Phonetics &amp; Phonology · Acoustic Phonetics · Second Language Acquisition
+              </p>
+
+              <!-- One Concise Research-Focused Sentence -->
+              <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-xl">
+                Examining how dialectal variation and prosodic structure shape non-modal voice quality in Peninsular Spanish.
+              </p>
+
+              <!-- Single Primary Call to Action -->
+              <div class="pt-2">
+                <button onclick="navigateTo('research')" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-white text-obsidian font-medium text-sm hover:bg-neonCyan transition-colors duration-200">
+                  <span>Explore my research</span>
+                  <span aria-hidden="true" class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Prominent Oval-Framed Portrait (Clean, Uncluttered) -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+              <div class="w-full max-w-[310px] sm:max-w-[340px]">
+                <div class="oval-portrait-wrapper aspect-[4/4.8] w-full bg-charcoal border border-neonCyan/40 shadow-2xl flex flex-col items-center justify-center p-8 text-center">
+                  <div class="w-20 h-20 rounded-full border border-white/15 bg-slateDark/60 flex items-center justify-center mb-4">
+                    <svg class="w-9 h-9 text-white/60" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                  </div>
+                  <span class="placeholder-tag mb-2">Supplied Headshot Placeholder</span>
+                  <p class="font-serif text-lg text-white/90">Susan Leigh Bryson</p>
+                  <p class="text-xs text-white/55 mt-1.5 leading-relaxed">
+                    Insert high-resolution portrait photograph here (4:5 aspect ratio).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Light Editorial Reading Section: Spacious, Uncluttered Overview -->
+      <div class="bg-lavenderPaper text-obsidian py-20 sm:py-24 border-t border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-16">
+          
+          <!-- Editorial Overview Columns (No Heavy Card Boxes) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+            
+            <div class="space-y-3 border-t-2 border-neonPink pt-6">
+              <p class="font-mono text-xs uppercase tracking-wider text-slate-500">Dissertation Research</p>
+              <h2 class="font-serif text-2xl font-semibold text-obsidian">
+                Utterance-Final Phonation in Peninsular Spanish
+              </h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                A comparative acoustic investigation of North-Central and Southern Peninsular Spanish dialects, analyzing non-modal phonation in utterance-final vowels across prosodic contexts.
+              </p>
+              <div class="pt-2">
+                <button onclick="navigateTo('research')" class="text-sm font-medium text-obsidian underline decoration-neonPink decoration-2 underline-offset-4 hover:text-neonViolet transition-colors">
+                  Read dissertation overview &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-3 border-t-2 border-neonViolet pt-6">
+              <p class="font-mono text-xs uppercase tracking-wider text-slate-500">Teaching &amp; Outreach</p>
+              <h2 class="font-serif text-2xl font-semibold text-obsidian">
+                Spanish Instruction &amp; Community Engagement
+              </h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Experienced university Spanish instructor committed to evidence-based language pedagogy, alongside volunteer work involving children in the community.
+              </p>
+              <div class="pt-2">
+                <button onclick="navigateTo('teaching')" class="text-sm font-medium text-obsidian underline decoration-neonViolet decoration-2 underline-offset-4 hover:text-neonViolet transition-colors">
+                  View teaching portfolio &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-3 border-t-2 border-neonCyan pt-6">
+              <p class="font-mono text-xs uppercase tracking-wider text-slate-500">Academic Dossier</p>
+              <h2 class="font-serif text-2xl font-semibold text-obsidian">
+                Curriculum Vitae &amp; Public Scholarship
+              </h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Ph.D. candidate at Florida State University (expected graduation August 2027). Access CV documentation, scholarly presentations, and public-facing work.
+              </p>
+              <div class="pt-2 flex items-center gap-4">
+                <button onclick="navigateTo('cv')" class="text-sm font-medium text-obsidian underline decoration-neonCyan decoration-2 underline-offset-4 hover:text-neonViolet transition-colors">
+                  Curriculum Vitae &rarr;
+                </button>
+                <button onclick="navigateTo('media')" class="text-sm font-medium text-slate-600 hover:text-obsidian transition-colors">
+                  Media &rarr;
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Placeholder Slot for One Featured Research Visual Below the Hero -->
+          <div class="bg-obsidian text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-xl">
+              <span class="placeholder-tag">Featured Research Figure Placeholder</span>
+              <h3 class="font-serif text-2xl text-white">Acoustic Waveform &amp; Spectrogram Visual</h3>
+              <p class="text-sm text-white/70 leading-relaxed">
+                Reserved space for an authentic Praat spectrogram or acoustic figure illustrating utterance-final phonation in Peninsular Spanish.
+              </p>
+            </div>
+            <button onclick="navigateTo('research')" class="shrink-0 px-5 py-2.5 rounded-full border border-white/25 text-xs font-mono uppercase tracking-wider text-white hover:border-neonCyan hover:text-neonCyan transition-colors">
+              View Research Visuals
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. RESEARCH VIEW                                                    -->
+    <!-- =================================================================== -->
+    <section id="view-research" class="page-view" aria-labelledby="research-heading">
+      <div class="bg-obsidian py-10 sm:py-14 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <img src="research-header.png" alt="Susan L. Bryson — Research Statement: phonetic realization, phonological structure, and linguistic variation" class="w-full h-auto mb-8" />
+          <p class="font-mono text-xs uppercase tracking-widest text-neonCyan mb-3">Research</p>
+          <h1 id="research-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-white mb-5">
+            Acoustic Phonetics, Phonology &amp; Second Language Acquisition
+          </h1>
+          <p class="text-base sm:text-lg text-white/75 max-w-3xl leading-relaxed">
+            My research investigates the acoustic properties of Spanish speech, focusing on voice quality variation, prosodic conditioning, and second language phonological acquisition.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-lavenderPaper text-obsidian py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-20">
+          
+          <!-- Dissertation Overview -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <p class="font-mono text-xs uppercase tracking-wider text-neonViolet font-medium">Doctoral Dissertation · Expected August 2027</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-obsidian leading-tight">
+                Non-Modal Phonation in Utterance-Final Vowels in Peninsular Spanish
+              </h2>
+              <p class="text-slate-700 leading-relaxed">
+                My dissertation investigates non-modal phonation in utterance-final vowels in Peninsular Spanish, comparing North-Central and Southern Spanish dialects and examining the role of prosodic context.
+              </p>
+              <p class="text-slate-700 leading-relaxed">
+                By analyzing acoustic correlates of voice quality alongside prosodic boundary conditions and regional dialect differences, this work clarifies how speakers systematically modulate laryngeal behavior at the edges of utterances.
+              </p>
+
+              <!-- Expandable Summary for Readers Outside the Specialization -->
+              <div class="pt-2">
+                <button type="button" onclick="toggleAccordion('diss-plain-lang')" aria-expanded="false" class="inline-flex items-center gap-2 text-sm font-medium text-obsidian border-b border-slate-300 pb-1 hover:border-neonViolet transition-colors">
+                  <span>Summary for non-specialists</span>
+                  <span id="diss-plain-lang-icon" class="font-mono text-neonViolet">+</span>
+                </button>
+                <div id="diss-plain-lang" class="hidden pt-4 text-sm text-slate-600 leading-relaxed max-w-xl">
+                  At the end of a spoken phrase or sentence, speakers often shift away from regular vocal fold vibration into “creaky” or breathy voice qualities. This project compares speakers from North-Central and Southern Spain to understand how regional accent and sentence rhythm influence the way utterance-final vowels are produced.
+                </div>
+              </div>
+            </div>
+
+            <!-- Research Figure Placeholder (No Fabricated Data) -->
+            <div class="lg:col-span-5 bg-obsidian text-white rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="placeholder-tag">Empirical Figure Placeholder</span>
+                <span class="font-mono text-xs text-white/50">Figure 01</span>
+              </div>
+              <div class="aspect-[4/3] rounded-xl bg-charcoal border border-white/10 flex flex-col items-center justify-center p-6 text-center">
+                <svg class="w-10 h-10 text-neonPink/80 mb-3" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h3l2-6 4 12 3-9 2 3h4" />
+                </svg>
+                <p class="font-serif text-lg text-white/90">Spectrogram &amp; Waveform Figure</p>
+                <p class="text-xs text-white/60 mt-1 max-w-xs">
+                  Insert supplied Praat waveform/spectrogram comparing North-Central and Southern utterance-final vowels.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <!-- Selected Research Areas & Media Placeholders -->
+          <div class="space-y-10">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-2">Broader Research Program</p>
+              <h2 class="font-serif text-3xl font-semibold text-obsidian">Selected Research Projects &amp; Visuals</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+              <div class="space-y-3">
+                <span class="placeholder-tag-light">Project Placeholder 01</span>
+                <h3 class="font-serif text-2xl font-semibold text-obsidian">
+                  Second Language Acquisition of Spanish Phonetics &amp; Phonology
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  [Placeholder: Insert verified description of research projects examining L2 acquisition of Spanish sound patterns, perception, or production.]
+                </p>
+              </div>
+
+              <div class="space-y-3">
+                <span class="placeholder-tag-light">Project Placeholder 02</span>
+                <h3 class="font-serif text-2xl font-semibold text-obsidian">
+                  Acoustic &amp; Prosodic Variation in Spanish
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  [Placeholder: Insert verified description of collaborative or secondary studies in Spanish phonetics and laboratory phonology.]
+                </p>
+              </div>
+            </div>
+
+            <!-- Research Video / Audio Demonstration Placeholder -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div class="space-y-2 max-w-xl">
+                <span class="placeholder-tag-light">Video / Audio Demonstration Placeholder</span>
+                <h3 class="font-serif text-2xl font-semibold text-obsidian">Research Walkthrough &amp; Acoustic Demonstrations</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Space reserved for supplied conference video recordings, anonymized acoustic examples, or research visuals.
+                </p>
+              </div>
+              <div class="w-full md:w-64 aspect-video rounded-xl bg-charcoal text-white flex flex-col items-center justify-center p-4 text-center">
+                <span class="font-mono text-[11px] text-neonCyan">Video Embed Slot</span>
+                <span class="text-xs text-white/60 mt-1">Insert supplied video URL</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. PUBLICATIONS & PRESENTATIONS VIEW                                -->
+    <!-- =================================================================== -->
+    <section id="view-publications" class="page-view" aria-labelledby="pubs-heading">
+      <div class="bg-obsidian py-14 sm:py-20 border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-neonPink mb-3">Scholarship</p>
+          <h1 id="pubs-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-white mb-4">
+            Publications &amp; Presentations
+          </h1>
+          <p class="text-base text-white/75 max-w-2xl">
+            Academic bibliography and conference record. All unverified entries are marked as placeholders until supplied from the final CV.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-lavenderPaper text-obsidian py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-14">
+          
+          <!-- Minimal Category Filter -->
+          <div class="flex flex-wrap items-center gap-4 border-b border-slate-200 pb-4" role="tablist" aria-label="Filter scholarly works">
+            <button onclick="filterPubs('all')" data-pub-filter="all" class="pub-filter-btn text-xs font-mono uppercase tracking-wider text-obsidian font-semibold border-b-2 border-neonPink pb-1">All</button>
+            <button onclick="filterPubs('publications')" data-pub-filter="publications" class="pub-filter-btn text-xs font-mono uppercase tracking-wider text-slate-500 hover:text-obsidian pb-1">Publications</button>
+            <button onclick="filterPubs('wip')" data-pub-filter="wip" class="pub-filter-btn text-xs font-mono uppercase tracking-wider text-slate-500 hover:text-obsidian pb-1">Works in Progress</button>
+            <button onclick="filterPubs('presentations')" data-pub-filter="presentations" class="pub-filter-btn text-xs font-mono uppercase tracking-wider text-slate-500 hover:text-obsidian pb-1">Presentations</button>
+            <button onclick="filterPubs('posters')" data-pub-filter="posters" class="pub-filter-btn text-xs font-mono uppercase tracking-wider text-slate-500 hover:text-obsidian pb-1">Posters</button>
+          </div>
+
+          <!-- Clean Academic Bibliography Lists (No Heavy Cards) -->
+          <div data-pub-group="publications" class="pub-group space-y-4">
+            <div class="flex items-baseline justify-between">
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">Publications</h2>
+              <span class="placeholder-tag-light">Supplied Citations Pending</span>
+            </div>
+            <ul class="space-y-4 border-l-2 border-slate-200 pl-5 text-sm sm:text-base text-slate-700">
+              <li>
+                <span class="font-mono text-xs text-slate-400 block mb-1">[Publication Citation Placeholder]</span>
+                Bryson, S. L. (Year). <em>[Supplied article or proceedings title]</em>. <em>[Journal / Volume]</em>. [DOI link when supplied]
+              </li>
+            </ul>
+          </div>
+
+          <div data-pub-group="wip" class="pub-group space-y-4">
+            <div class="flex items-baseline justify-between">
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">Dissertation &amp; Works in Progress</h2>
+            </div>
+            <ul class="space-y-4 border-l-2 border-neonPink pl-5 text-sm sm:text-base text-slate-800">
+              <li>
+                <strong>Bryson, S. L.</strong> (Expected August 2027). <em>Non-modal phonation in utterance-final vowels in Peninsular Spanish</em> [Doctoral dissertation, Florida State University].
+              </li>
+              <li class="text-slate-600">
+                <span class="placeholder-tag-light mr-2">In Preparation</span>
+                [Insert verified manuscript titles and status when supplied.]
+              </li>
+            </ul>
+          </div>
+
+          <div data-pub-group="presentations" class="pub-group space-y-4">
+            <div class="flex items-baseline justify-between">
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">Conference Presentations</h2>
+              <span class="placeholder-tag-light">Supplied Talks Pending</span>
+            </div>
+            <ul class="space-y-4 border-l-2 border-slate-200 pl-5 text-sm sm:text-base text-slate-700">
+              <li>
+                <span class="font-mono text-xs text-slate-400 block mb-1">[Conference Presentation Placeholder]</span>
+                Bryson, S. L. (Year, Month). <em>[Supplied presentation title]</em>. Paper presented at [Conference Name], [Location].
+              </li>
+            </ul>
+          </div>
+
+          <div data-pub-group="posters" class="pub-group space-y-4">
+            <div class="flex items-baseline justify-between">
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">Posters</h2>
+              <span class="placeholder-tag-light">Supplied Posters Pending</span>
+            </div>
+            <ul class="space-y-4 border-l-2 border-slate-200 pl-5 text-sm sm:text-base text-slate-700">
+              <li>
+                <span class="font-mono text-xs text-slate-400 block mb-1">[Poster Presentation Placeholder]</span>
+                Bryson, S. L. (Year, Month). <em>[Supplied poster title]</em>. Poster presented at [Conference Name], [Location].
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. TEACHING & COMMUNITY ENGAGEMENT VIEW                             -->
+    <!-- =================================================================== -->
+    <section id="view-teaching" class="page-view" aria-labelledby="teaching-heading">
+      <div class="bg-obsidian py-10 sm:py-14 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <img src="teaching-header.png" alt="Teaching Statement — Susan L. Bryson" class="w-full h-auto mb-8" />
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-neonGreen mb-3">Teaching</p>
+            <h1 id="teaching-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-white mb-4">
+              Teaching &amp; Community Engagement
+            </h1>
+            <p class="text-base text-white/75 max-w-2xl">
+              Pedagogical statement, courses taught, instructional materials, and community volunteer involvement.
+            </p>
+          </div>
+          <span class="placeholder-tag">Teaching Portfolio PDF Slot</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-lavenderPaper text-obsidian py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-16">
+          
+          <!-- Teaching Philosophy -->
+          <div class="space-y-4 max-w-3xl">
+            <div class="flex items-center gap-3">
+              <h2 class="font-serif text-3xl font-semibold text-obsidian">Teaching Philosophy</h2>
+              <span class="placeholder-tag-light">Supplied Statement Pending</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed">
+              [Placeholder: Insert Susan’s verified teaching philosophy excerpt here, highlighting her approach as an experienced Spanish instructor and researcher in Spanish phonetics, phonology, and second language acquisition.]
+            </p>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <!-- Courses Taught & Teaching Materials -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">Courses Taught</h2>
+                <span class="placeholder-tag-light">Course List Pending</span>
+              </div>
+              <p class="text-sm text-slate-600">Florida State University</p>
+              <ul class="space-y-3 border-l-2 border-neonGreen pl-4 text-sm text-slate-700">
+                <li>[Insert verified course numbers, titles, and roles as Instructor of Record or Teaching Assistant.]</li>
+                <li>[Insert additional courses taught when supplied.]</li>
+              </ul>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">Teaching Materials &amp; Media</h2>
+                <span class="placeholder-tag-light">Materials Pending</span>
+              </div>
+              <p class="text-sm text-slate-600">Sample Activities, Syllabi &amp; Classroom Media</p>
+              <ul class="space-y-3 border-l-2 border-neonViolet pl-4 text-sm text-slate-700">
+                <li>[Placeholder: Link supplied sample syllabus or lesson plan.]</li>
+                <li>[Placeholder: Link supplied classroom phonetics/pronunciation activity.]</li>
+                <li>[Placeholder: Embed supplied teaching demonstration video.]</li>
+              </ul>
+            </div>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <!-- Community Engagement & Volunteer Experience Involving Children -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center gap-3">
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">Community Engagement</h2>
+                <span class="placeholder-tag-light">Volunteer Details Pending</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">
+                Susan participates in community volunteer work involving children. [Placeholder: Insert verified organization names, volunteer roles, and descriptions once supplied.]
+              </p>
+              <p class="text-xs text-slate-500">
+                Note: To protect children’s privacy, no identifiable photographs of minors are included without explicit written permission.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-obsidian p-6 text-white">
+                <svg class="w-full h-28" viewBox="0 0 280 100" fill="none" aria-label="Abstract geometric and acoustic illustration">
+                  <circle cx="70" cy="50" r="26" stroke="#FF35B8" stroke-width="1.2" />
+                  <circle cx="140" cy="50" r="34" stroke="#00E5FF" stroke-width="1.2" />
+                  <circle cx="210" cy="50" r="26" stroke="#45FF75" stroke-width="1.2" />
+                  <path d="M24 50 Q52 25, 70 50 T140 50 T210 50 T256 50" stroke="#FFE600" stroke-width="1.5" fill="none" />
+                </svg>
+                <p class="text-xs text-white/60 mt-2">
+                  Abstract editorial illustration representing community language engagement.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. CURRICULUM VITAE (CV) VIEW                                       -->
+    <!-- =================================================================== -->
+    <section id="view-cv" class="page-view" aria-labelledby="cv-heading">
+      <div class="bg-obsidian py-14 sm:py-20 border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-neonViolet mb-3">Curriculum Vitae</p>
+            <h1 id="cv-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-white mb-3">
+              Curriculum Vitae
+            </h1>
+            <p class="text-base text-white/75 max-w-xl">
+              Direct PDF link and document preview placeholder for academic hiring committees.
+            </p>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-dashed border-neonCyan/60 text-neonCyan font-mono text-xs uppercase tracking-wider">
+              <span>PDF Link Placeholder — Attach Final CV</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-lavenderPaper text-obsidian py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8">
+          
+          <!-- Honest Document Preview Placeholder (Does not masquerade as a completed CV) -->
+          <div class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+              <div>
+                <h2 class="font-serif text-3xl font-semibold text-obsidian">Susan Leigh Bryson</h2>
+                <p class="text-sm text-slate-600 mt-1">Ph.D. Candidate in Hispanic Linguistics · Florida State University (Expected August 2027)</p>
+              </div>
+              <span class="placeholder-tag-light">CV Document Placeholder</span>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+              <p>
+                <strong>Verified Appointment &amp; Candidacy:</strong> Ph.D. Candidate in Hispanic Linguistics, Florida State University (Expected Graduation: August 2027).
+              </p>
+              <p>
+                <strong>Dissertation Focus:</strong> Non-modal phonation in utterance-final vowels in Peninsular Spanish, comparing North-Central and Southern Spanish dialects and examining the role of prosodic context.
+              </p>
+            </div>
+
+            <!-- Clear Placeholder Frame for Embedded PDF -->
+            <div class="rounded-xl border-2 border-dashed border-slate-300 bg-lavenderPaper/50 p-10 text-center space-y-3">
+              <p class="font-mono text-xs uppercase tracking-wider text-slate-500">Embedded CV PDF Viewer Placeholder</p>
+              <p class="font-serif text-xl text-obsidian">Full Curriculum Vitae Pending Final File Upload</p>
+              <p class="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
+                Replace this frame with an embedded <code class="font-mono text-slate-800">&lt;iframe&gt;</code> or direct download link to <code class="font-mono text-slate-800">Bryson_CV.pdf</code> once the final document is supplied.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. PUBLIC SCHOLARSHIP & MEDIA VIEW                                  -->
+    <!-- =================================================================== -->
+    <section id="view-media" class="page-view" aria-labelledby="media-heading">
+      <div class="bg-obsidian py-14 sm:py-20 border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-neonOrange mb-3">Public Scholarship &amp; Media</p>
+          <h1 id="media-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-white mb-4">
+            Media Appearances &amp; Public Scholarship
+          </h1>
+          <p class="text-base text-white/75 max-w-2xl">
+            Editorial archive of magazine articles, interviews, and public-facing work.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-lavenderPaper text-obsidian py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-12">
+          
+          <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">Selected Features &amp; Appearances</h2>
+            <span class="placeholder-tag-light">Supplied Media Links Pending</span>
+          </div>
+
+          <!-- Minimal Editorial List Layout -->
+          <div class="divide-y divide-slate-200">
+            
+            <article class="py-8 first:pt-0 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
+              <div class="md:col-span-3 font-mono text-xs text-slate-500">
+                [Publication / Date Placeholder]
+              </div>
+              <div class="md:col-span-9 space-y-2">
+                <span class="placeholder-tag-light">Magazine / Public Essay Placeholder</span>
+                <h3 class="font-serif text-2xl font-semibold text-obsidian">
+                  [Supplied Title of Magazine Article or Public Scholarship Piece]
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
+                  [Insert short verified description and external link when supplied.]
+                </p>
+              </div>
+            </article>
+
+            <article class="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
+              <div class="md:col-span-3 font-mono text-xs text-slate-500">
+                [Outlet / Date Placeholder]
+              </div>
+              <div class="md:col-span-9 space-y-2">
+                <span class="placeholder-tag-light">Interview / Media Appearance Placeholder</span>
+                <h3 class="font-serif text-2xl font-semibold text-obsidian">
+                  [Supplied Title of Media Appearance or Interview]
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
+                  [Insert short verified description and external link when supplied.]
+                </p>
+              </div>
+            </article>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. CONTACT VIEW                                                     -->
+    <!-- =================================================================== -->
+    <section id="view-contact" class="page-view" aria-labelledby="contact-heading">
+      <div class="bg-obsidian py-14 sm:py-20 border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-neonCyan mb-3">Contact</p>
+          <h1 id="contact-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-white mb-4">
+            Academic Correspondence
+          </h1>
+          <p class="text-base text-white/75 max-w-xl">
+            Inquiries regarding academic positions, research, teaching, or media.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-lavenderPaper text-obsidian py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Institutional Affiliation & Profile Placeholders -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="space-y-2">
+              <p class="font-mono text-xs uppercase tracking-wider text-slate-500">Affiliation</p>
+              <h2 class="font-serif text-2xl font-semibold text-obsidian">Florida State University</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Ph.D. Candidate in Hispanic Linguistics<br />
+                Tallahassee, Florida
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-4 border-t border-slate-200">
+              <p class="font-mono text-xs uppercase tracking-wider text-slate-500">Email</p>
+              <span class="placeholder-tag-light">Supplied Email Placeholder</span>
+              <p class="font-mono text-sm text-obsidian pt-1">
+                [Insert supplied @fsu.edu or academic email address]
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-slate-200">
+              <p class="font-mono text-xs uppercase tracking-wider text-slate-500">Academic Profiles</p>
+              <ul class="space-y-2 text-sm text-slate-700">
+                <li><strong>ORCID:</strong> <span class="font-mono text-xs text-slate-500">[Insert supplied ORCID iD]</span></li>
+                <li><strong>LinkedIn:</strong> <span class="font-mono text-xs text-slate-500">[Insert supplied LinkedIn URL]</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Straightforward Contact Form -->
+          <div class="lg:col-span-7 bg-white rounded-2xl p-8 border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-serif text-2xl font-semibold text-obsidian">Send a Message</h2>
+              <span class="placeholder-tag-light">Endpoint Connection Required</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-6 leading-relaxed">
+              Note: This contact form is a front-end interface and must be connected to an active email endpoint (such as Formspree or an institutional mail handler) prior to deployment.
+            </p>
+
+            <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div>
+                <label for="contact-name" class="block text-xs font-mono uppercase tracking-wider text-slate-700 mb-1.5">Name</label>
+                <input id="contact-name" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-neonViolet focus:outline-none" />
+              </div>
+
+              <div>
+                <label for="contact-email" class="block text-xs font-mono uppercase tracking-wider text-slate-700 mb-1.5">Email</label>
+                <input id="contact-email" type="email" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-neonViolet focus:outline-none" />
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-xs font-mono uppercase tracking-wider text-slate-700 mb-1.5">Message</label>
+                <textarea id="contact-message" rows="4" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-neonViolet focus:outline-none"></textarea>
+              </div>
+
+              <button type="submit" class="px-6 py-3 rounded-full bg-obsidian text-white font-medium text-sm hover:bg-neonViolet transition-colors">
+                Send message
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MINIMAL FOOTER -->
+  <footer class="bg-obsidian text-white border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        
+        <div class="space-y-1.5">
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-script text-2xl text-white">Susan Leigh</span>
+            <span class="font-serif text-lg font-medium text-white/90">Bryson</span>
+          </div>
+          <p class="text-xs text-white/60">
+            Ph.D. Candidate in Hispanic Linguistics · Florida State University · Expected August 2027
+          </p>
+          <p class="font-mono text-[11px] text-white/40 pt-1">
+            Utterance-final boundary <span class="text-neonPink">[#]</span>
+          </p>
+        </div>
+
+        <!-- Compact Professional Links -->
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-white/70">
+          <button onclick="navigateTo('cv')" class="hover:text-white transition-colors">CV</button>
+          <button onclick="navigateTo('teaching')" class="hover:text-white transition-colors">Teaching Portfolio</button>
+          <button onclick="navigateTo('media')" class="hover:text-white transition-colors">Media</button>
+          <button onclick="navigateTo('contact')" class="hover:text-white transition-colors">ORCID [Placeholder]</button>
+          <button onclick="navigateTo('contact')" class="hover:text-white transition-colors">LinkedIn [Placeholder]</button>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- STATUS NOTICE BANNER -->
+  <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-charcoal text-white border border-white/20 rounded-lg px-4 py-3 shadow-xl text-xs font-mono leading-relaxed">
+  </div>
+
+  <!-- INTERACTIVE NAVIGATION & UI CONTROLS -->
+  <script>
+    function navigateTo(viewId) {
+      document.querySelectorAll('.page-view').forEach(view => {
+        view.classList.remove('active');
+      });
+
+      const targetView = document.getElementById('view-' + viewId);
+      if (targetView) {
+        targetView.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === viewId;
+        if (btn.closest('header nav')) {
+          btn.className = isTarget
+            ? 'nav-link text-sm font-medium text-white border-b border-neonCyan pb-1 transition-colors'
+            : 'nav-link text-sm font-normal text-white/70 hover:text-white pb-1 transition-colors';
+        }
+      });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      if (shouldOpen) {
+        drawer.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        openIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    }
+
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      const icon = document.getElementById(id + '-icon');
+      const btn = el.previousElementSibling;
+      const isHidden = el.classList.contains('hidden');
+      if (isHidden) {
+        el.classList.remove('hidden');
+        if (icon) icon.textContent = '−';
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      } else {
+        el.classList.add('hidden');
+        if (icon) icon.textContent = '+';
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function filterPubs(category) {
+      document.querySelectorAll('.pub-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-pub-filter') === category;
+        btn.className = active
+          ? 'pub-filter-btn text-xs font-mono uppercase tracking-wider text-obsidian font-semibold border-b-2 border-neonPink pb-1'
+          : 'pub-filter-btn text-xs font-mono uppercase tracking-wider text-slate-500 hover:text-obsidian pb-1';
+      });
+
+      document.querySelectorAll('.pub-group').forEach(group => {
+        group.style.display = (category === 'all' || group.getAttribute('data-pub-group') === category)
+          ? 'block'
+          : 'none';
+      });
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 5000);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      showToast('Form notice: No message was sent. Connect this form to a live email service before deployment.');
+    }
+  </script>
+</body>
+</html>
