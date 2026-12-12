@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Susan Leigh Bryson | Hispanic Linguistics &amp; Acoustic Phonetics</title>
-  <meta name="description" content="Academic portfolio of Susan Leigh Bryson, Ph.D. Candidate in Hispanic Linguistics at Florida State University." />
+  <title>Susan L. Bryson | Hispanic Linguistics &amp; Acoustic Phonetics</title>
+  <meta name="description" content="Academic portfolio of Susan L. Bryson, Ph.D. Candidate in Hispanic Linguistics at Florida State University." />
 
-  <!-- Google Fonts: Cormorant Garamond, Pinyon Script, Inter, JetBrains Mono -->
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
@@ -17,21 +17,20 @@
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            obsidian: '#101014',
-            charcoal: '#191923',
-            slateDark: '#272735',
-            lavenderPaper: '#F7F6FC',
-            neonPink: '#FF35B8',
-            neonOrange: '#FF5C35',
-            neonYellow: '#FFE600',
-            neonGreen: '#45FF75',
-            neonCyan: '#00E5FF',
-            neonViolet: '#6F63FF',
-          },
-          fontFamily: {
+colors: {
+    obsidian: '#101014',
+    charcoal: '#191923',
+    slateDark: '#272735',
+    lavenderPaper: '#F7F6FC',
+    neonPink: '#FF35B8',
+    neonOrange: '#FF5C35',
+    neonYellow: '#FFE600',
+    neonGreen: '#45FF75',
+    neonCyan: '#00E5FF',
+    neonViolet: '#6F63FF',
+},          fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            script: ['"Pinyon Script"', 'cursive'],
+            script: ['"Great Vibes"', 'cursive'],
             sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }
@@ -130,20 +129,12 @@
   <!-- COMPACT TOP NAVIGATION -->
   <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="flex items-center justify-between h-20">
+      <div class="flex items-center justify-between gap-3 min-w-0 h-20">
         
         <!-- Signature Name Lockup -->
-        <button onclick="navigateTo('home')" class="group text-left focus:outline-none" aria-label="Susan Leigh Bryson Home">
-          <div class="flex items-baseline gap-1.5">
-            <span class="font-script text-2xl sm:text-3xl text-white group-hover:text-neonCyan transition-colors">
-              Susan Leigh
-            </span>
-            <span class="font-serif text-lg sm:text-xl font-medium tracking-tight text-white/95">
-              Bryson
-            </span>
-          </div>
-          <!-- Thin, understated acoustic signature line -->
-          <svg class="w-36 h-2 -mt-0.5 overflow-visible" viewBox="0 0 180 10" fill="none" aria-hidden="true">
+<button id="nav-brand" onclick="navigateTo('home')" class="hidden group text-left focus:outline-none" aria-label="Susan Leigh Bryson Home">...<span class="font-script text-xl sm:text-3xl text-white group-hover:text-neonCyan transition-colors">
+    Susan L. Bryson
+</span></div>          <svg class="w-36 h-2 -mt-0.5 overflow-visible" viewBox="0 0 180 10" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="navWaveGrad" x1="0" y1="5" x2="180" y2="5" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FF35B8" />
@@ -157,7 +148,7 @@
         </button>
 
         <!-- Clean 7-Item Desktop Navigation -->
-        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 lg:gap-8">
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 lg:gap-8">
           <button data-nav="home" onclick="navigateTo('home')" class="nav-link text-sm font-medium text-white border-b border-neonCyan pb-1 transition-colors">Home</button>
           <button data-nav="research" onclick="navigateTo('research')" class="nav-link text-sm font-normal text-white/70 hover:text-white pb-1 transition-colors">Research</button>
           <button data-nav="publications" onclick="navigateTo('publications')" class="nav-link text-sm font-normal text-white/70 hover:text-white pb-1 transition-colors">Publications</button>
@@ -168,7 +159,7 @@
         </nav>
 
         <!-- Mobile Menu Toggle -->
-        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden p-2 rounded-md text-white/85 hover:text-white" aria-label="Toggle navigation menu">
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden p-2 rounded-md text-white/85 hover:text-white shrink-0" aria-label="Toggle navigation menu">
           <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
@@ -180,7 +171,7 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav-drawer" class="hidden md:hidden bg-charcoal border-b border-white/10 px-5 pt-2 pb-5 space-y-1">
+    <div id="mobile-nav-drawer" class="hidden lg:hidden bg-charcoal border-b border-white/10 px-5 pt-2 pb-5 space-y-1">
       <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="nav-link block w-full text-left py-2.5 text-sm font-medium text-white">Home</button>
       <button data-nav="research" onclick="navigateTo('research'); toggleMobileMenu(false)" class="nav-link block w-full text-left py-2.5 text-sm text-white/75 hover:text-white">Research</button>
       <button data-nav="publications" onclick="navigateTo('publications'); toggleMobileMenu(false)" class="nav-link block w-full text-left py-2.5 text-sm text-white/75 hover:text-white">Publications</button>
@@ -198,83 +189,37 @@
     <!-- 1. HOME VIEW                                                        -->
     <!-- =================================================================== -->
     <section id="view-home" class="page-view active" aria-labelledby="home-hero-heading">
+      <h1 id="home-hero-heading" class="sr-only">Susan L. Bryson — PhD Candidate in Hispanic Linguistics</h1>
       
-      <!-- Restrained, Portrait-Led Editorial Hero -->
-      <div class="bg-obsidian py-16 sm:py-24 lg:py-28">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
-            
-            <!-- Left Column: Name, Identity, One Sentence, Single CTA -->
-            <div class="lg:col-span-7 space-y-6">
-              <p class="font-mono text-xs tracking-wider uppercase text-white/60">
-                Ph.D. Candidate in Hispanic Linguistics · Florida State University
-              </p>
+      <!-- Homepage Banner: Approved Signature + Acoustic Visual Identity -->
+      <div class="bg-obsidian py-8 sm:py-12 lg:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8">
+          <figure class="m-0">
+            <img
+              src="a_sleek_high_contrast_high_resolution_banner_ide.png"
+              alt="Susan L. Bryson; Phonetics, Phonology, Prosody; The Acoustic Life of Spanish Voice: Non-modal Phonation in Peninsular Spanish, illustrated with a rainbow waveform and spectrogram."
+              class="block w-full h-auto mx-auto"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <figcaption class="sr-only">
+              Susan L. Bryson — Phonetics, Phonology, Prosody. The Acoustic Life of Spanish Voice: Non-modal Phonation in Peninsular Spanish.
+            </figcaption>
+          </figure>
 
-              <!-- Balanced Cursive + Serif Name Treatment -->
-              <div>
-                <h1 id="home-hero-heading" class="text-white leading-tight">
-                  <span class="block font-script text-5xl sm:text-6xl text-white font-normal -mb-1">
-                    Susan Leigh
-                  </span>
-                  <span class="block font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white">
-                    Bryson
-                  </span>
-                </h1>
-
-                <!-- Thin, Clean Acoustic Signature Line -->
-                <div class="pt-3 max-w-xs" aria-hidden="true">
-                  <svg class="w-full h-5 overflow-visible" viewBox="0 0 300 20" fill="none">
-                    <defs>
-                      <linearGradient id="heroSignatureSpectrum" x1="0" y1="10" x2="300" y2="10" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FF35B8" />
-                        <stop offset="30%" stop-color="#FF5C35" />
-                        <stop offset="55%" stop-color="#FFE600" />
-                        <stop offset="80%" stop-color="#00E5FF" />
-                        <stop offset="100%" stop-color="#6F63FF" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M0 10 C12 3, 18 17, 30 10 C42 3, 48 17, 60 10 C72 4, 78 16, 90 10 L104 10 L108 4 L111 16 L115 10 L132 10 L135 6 L138 14 L141 10 L300 10" stroke="url(#heroSignatureSpectrum)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </div>
-              </div>
-
-              <!-- Concise Professional Identity -->
-              <p class="font-serif italic text-xl sm:text-2xl text-white/90">
-                Spanish Phonetics &amp; Phonology · Acoustic Phonetics · Second Language Acquisition
-              </p>
-
-              <!-- One Concise Research-Focused Sentence -->
-              <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-xl">
-                Examining how dialectal variation and prosodic structure shape non-modal voice quality in Peninsular Spanish.
-              </p>
-
-              <!-- Single Primary Call to Action -->
-              <div class="pt-2">
-                <button onclick="navigateTo('research')" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-white text-obsidian font-medium text-sm hover:bg-neonCyan transition-colors duration-200">
-                  <span>Explore my research</span>
-                  <span aria-hidden="true" class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
-                </button>
-              </div>
+          <div class="pt-6 sm:pt-8 text-center space-y-4">
+            <p class="font-mono text-xs sm:text-sm tracking-wider uppercase text-white/65">
+              PhD Candidate in Hispanic Linguistics · Florida State University
+            </p>
+            <p class="text-sm sm:text-base text-white/70 max-w-2xl mx-auto leading-relaxed">
+              The Acoustic Life of Spanish Voice: Non-modal Phonation in Peninsular Spanish.
+            </p>
+            <div class="pt-1">
+              <button onclick="navigateTo('research')" class="group inline-flex items-center gap-3 px-7 py-3 rounded-full bg-white text-obsidian font-medium text-sm hover:bg-neonCyan transition-colors duration-200">
+                <span>Explore my research</span>
+                <span aria-hidden="true" class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+              </button>
             </div>
-
-            <!-- Right Column: Prominent Oval-Framed Portrait (Clean, Uncluttered) -->
-            <div class="lg:col-span-5 flex justify-center lg:justify-end">
-              <div class="w-full max-w-[310px] sm:max-w-[340px]">
-                <div class="oval-portrait-wrapper aspect-[4/4.8] w-full bg-charcoal border border-neonCyan/40 shadow-2xl flex flex-col items-center justify-center p-8 text-center">
-                  <div class="w-20 h-20 rounded-full border border-white/15 bg-slateDark/60 flex items-center justify-center mb-4">
-                    <svg class="w-9 h-9 text-white/60" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                    </svg>
-                  </div>
-                  <span class="placeholder-tag mb-2">Supplied Headshot Placeholder</span>
-                  <p class="font-serif text-lg text-white/90">Susan Leigh Bryson</p>
-                  <p class="text-xs text-white/55 mt-1.5 leading-relaxed">
-                    Insert high-resolution portrait photograph here (4:5 aspect ratio).
-                  </p>
-                </div>
-              </div>
-            </div>
-
           </div>
         </div>
       </div>
@@ -358,9 +303,8 @@
     <!-- 2. RESEARCH VIEW                                                    -->
     <!-- =================================================================== -->
     <section id="view-research" class="page-view" aria-labelledby="research-heading">
-      <div class="bg-obsidian py-10 sm:py-14 border-b border-white/10">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8">
-          <img src="research-header.png" alt="Susan L. Bryson — Research Statement: phonetic realization, phonological structure, and linguistic variation" class="w-full h-auto mb-8" />
+      <div class="bg-obsidian py-14 sm:py-20 border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
           <p class="font-mono text-xs uppercase tracking-widest text-neonCyan mb-3">Research</p>
           <h1 id="research-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-white mb-5">
             Acoustic Phonetics, Phonology &amp; Second Language Acquisition
@@ -560,10 +504,8 @@
     <!-- 4. TEACHING & COMMUNITY ENGAGEMENT VIEW                             -->
     <!-- =================================================================== -->
     <section id="view-teaching" class="page-view" aria-labelledby="teaching-heading">
-      <div class="bg-obsidian py-10 sm:py-14 border-b border-white/10">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8">
-          <img src="teaching-header.png" alt="Teaching Statement — Susan L. Bryson" class="w-full h-auto mb-8" />
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="bg-obsidian py-14 sm:py-20 border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <p class="font-mono text-xs uppercase tracking-widest text-neonGreen mb-3">Teaching</p>
             <h1 id="teaching-heading" class="font-serif text-4xl sm:text-5xl font-semibold text-white mb-4">
@@ -574,7 +516,6 @@
             </p>
           </div>
           <span class="placeholder-tag">Teaching Portfolio PDF Slot</span>
-          </div>
         </div>
       </div>
 
@@ -688,7 +629,7 @@
           <div class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
               <div>
-                <h2 class="font-serif text-3xl font-semibold text-obsidian">Susan Leigh Bryson</h2>
+                <h2 class="font-serif text-3xl font-semibold text-obsidian">Susan L. Bryson</h2>
                 <p class="text-sm text-slate-600 mt-1">Ph.D. Candidate in Hispanic Linguistics · Florida State University (Expected August 2027)</p>
               </div>
               <span class="placeholder-tag-light">CV Document Placeholder</span>
@@ -904,7 +845,10 @@
   <script>
     function navigateTo(viewId) {
       document.querySelectorAll('.page-view').forEach(view => {
-        view.classList.remove('active');
+        view.classList.remove('active');const navBrand = document.getElementById('nav-brand');
+if (navBrand) {
+    navBrand.classList.toggle('hidden', viewId === 'home');
+}
       });
 
       const targetView = document.getElementById('view-' + viewId);
