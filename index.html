@@ -516,7 +516,14 @@ header:after{content:'';display:block;height:2px;width:100%;background:linear-gr
 .conference-detail{height:430px;overflow-y:auto;border:1px solid #a64bff;border-radius:17px;padding:1rem;background:linear-gradient(150deg,#17101d,#08080f 72%);color:#fff;box-shadow:0 0 20px #a64bff44;scrollbar-color:#a64bff #17101e;scrollbar-width:thin}
 .conference-detail-empty{height:100%;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem}.detail-pulse{width:74px;height:74px;border:1px solid #ff48c8;border-radius:50%;display:grid;place-items:center;font-size:2rem;color:#ff4acb;box-shadow:0 0 22px #ff3bc766;margin-bottom:1.2rem}.detail-kicker{font:600 .65rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#21dce8}.conference-detail-empty h2{font:italic 1.6rem Georgia,serif;margin:.6rem 0}.conference-detail-empty p:last-child{font-size:.84rem;line-height:1.6;color:#bdb4c9;max-width:260px}
 .conference-detail-hero{position:relative;overflow:hidden;min-height:150px;border-radius:12px;padding:1rem;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(circle at 80% 15%,#ffb32d66,transparent 28%),linear-gradient(135deg,#25102e,#10152c 55%,#071d26);border:1px solid #ff4bc7;margin-bottom:1rem}.conference-detail-hero .detail-destination-icon{position:absolute;right:1rem;top:.3rem;font-size:3.8rem;filter:drop-shadow(0 0 12px #ff44c7)}.conference-detail-hero .detail-status{font:700 .63rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#d7f33b}.conference-detail-hero h2{font:italic 2rem Georgia,serif;color:#fff;line-height:1.1;margin-top:.35rem}.conference-detail-hero p{color:#d0c7d7;font-size:.78rem;margin-top:.3rem}.detail-conference-name{font:600 .86rem Georgia,serif;color:#fff;line-height:1.4;margin:.4rem 0 .8rem}.detail-meta-row{display:flex;gap:.55rem;align-items:flex-start;padding:.45rem 0;border-top:1px solid #ffffff1c;color:#d0c7d7;font-size:.76rem}.detail-meta-row .meta-icon{color:#ff56cb;min-width:18px}.detail-presentations{margin-top:.9rem}.detail-presentations h3{font:italic 1.1rem Georgia,serif;color:#ff75d6;margin-bottom:.45rem}.detail-presentation{padding:.65rem 0;border-top:1px solid #ffffff20}.detail-presentation strong{display:block;font:600 .84rem Georgia,serif;color:#fff;line-height:1.35}.detail-presentation p{font-size:.72rem;color:#bdb5c9;margin-top:.3rem;line-height:1.45}.detail-materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:1rem}.detail-materials button{border:1px solid #a64bff;border-radius:9px;padding:.6rem .35rem;text-align:center;color:#fff;font-size:.7rem;background:#ffffff08}.detail-materials button:disabled{opacity:.58;cursor:default}.detail-materials button span{display:block;color:#32dfe9;font-size:.62rem;margin-top:.15rem}
-.conference-pin{width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #fff;background:var(--pin-gradient);box-shadow:0 4px 0 #2c153c,0 8px 16px #000b,0 0 15px var(--pin-glow);color:#fff}.conference-pin-inner{transform:rotate(45deg);display:flex;flex-direction:column;align-items:center;gap:0;text-shadow:0 1px 3px #000}.conference-pin-symbol{font-size:17px;line-height:1;filter:drop-shadow(0 1px 2px #0009)}.conference-pin-label{font:800 8px 'JetBrains Mono',monospace;line-height:1.25;letter-spacing:-.03em}.conference-pin.selected{outline:3px solid #fff;outline-offset:3px;filter:brightness(1.2)}
+.conference-pin{position:relative;width:42px;height:52px;border:0;border-radius:0;background:transparent;box-shadow:none;display:block;transform:none;overflow:visible;color:#fff;filter:drop-shadow(0 5px 5px #000b)}
+.conference-pin:before{content:"";position:absolute;left:4px;top:0;width:34px;height:34px;border:2px solid #f5f7ff;border-radius:50%;background:radial-gradient(circle at 30% 23%,#ffffffaa 0 5%,transparent 22%),var(--pin-gradient);box-shadow:inset 0 2px 4px #ffffff88,inset 0 -5px 8px #0008,0 0 10px var(--pin-glow),0 3px 5px #000b}
+.conference-pin:after{content:"";position:absolute;left:17px;top:31px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:17px solid #c7d0dc;filter:drop-shadow(1px 2px 1px #000);z-index:0}
+.conference-pin-inner{position:absolute;left:4px;top:0;width:34px;height:34px;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-shadow:0 1px 3px #000;transform:none}
+.conference-pin-symbol{font-size:14px;line-height:1;filter:drop-shadow(0 1px 2px #0009)}
+.conference-pin-label{font:800 7px 'JetBrains Mono',monospace;line-height:1.05;letter-spacing:-.04em}
+.conference-pin.selected{transform:translateY(-2px) scale(1.12);filter:drop-shadow(0 0 5px #fff) drop-shadow(0 5px 5px #000b)}
+
 .leaflet-tooltip.conference-tooltip{background:#090910;border:1px solid #ff4bc7;border-radius:8px;color:#fff;box-shadow:0 0 12px #ff4bc766;font:600 .72rem 'JetBrains Mono',monospace;padding:.45rem .6rem}.leaflet-tooltip.conference-tooltip:before{border-top-color:#ff4bc7}
 @media(max-width:1100px){.conference-dashboard{grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr)}.conference-detail{grid-column:1/-1;height:auto;min-height:300px}.conference-map-column #conference-map{height:420px}.conference-directory{height:420px}}
 @media(max-width:700px){.conference-page-shell{padding:1.25rem .8rem 2rem}.conference-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.conference-stat{min-height:58px;padding:.5rem}.conference-stat .stat-label{font-size:.85rem}.conference-stat strong{font-size:1.65rem}.stat-total{grid-column:span 1}.conference-dashboard{grid-template-columns:1fr;gap:.8rem}.conference-map-column #conference-map{height:300px;min-height:260px;touch-action:pan-y}.conference-directory{height:340px;max-height:55vh}.conference-detail{grid-column:auto;min-height:330px;height:auto}.conference-map-caption{font-size:.58rem}.conference-subtitle{font-size:.58rem;letter-spacing:.13em}}
@@ -566,13 +573,32 @@ header:after{content:'';display:block;height:2px;width:100%;background:linear-gr
   /* Single-finger vertical swipes scroll the page; Leaflet retains two-finger pinch zoom. */
   #conference-map-page #conference-map,
   #conference-map-page #conference-map .leaflet-container{touch-action:pan-y pinch-zoom}
-  #conference-map-page .conference-pin{width:43px;height:43px;border-width:2px;box-shadow:0 3px 0 #2c153c,0 5px 10px #000c,0 0 10px var(--pin-glow)}
+  #conference-map-page .conference-pin{width:42px;height:52px;border:0;box-shadow:none}
   #conference-map-page .conference-pin-symbol{font-size:16px;line-height:1}
   #conference-map-page .conference-pin-label{font-size:7.5px;line-height:1.1;letter-spacing:-.04em}
-  #conference-map-page .conference-pin.selected{transform:rotate(-45deg) scale(1.18)}
+  #conference-map-page .conference-pin.selected{transform:translateY(-2px) scale(1.12)}
   #conference-map-page .conference-map-caption{margin:.55rem .2rem 0}
 }
 
+
+/* V22 conference directory: readable abbreviation-first hierarchy */
+.conference-list button{grid-template-columns:34px minmax(0,1fr) 16px;align-items:start;gap:.55rem;padding:.72rem .45rem}
+.conference-list .directory-icon{font-size:1.25rem;line-height:1.35;align-self:start}
+.conference-list .directory-copy{display:flex;flex-direction:column;min-width:0;gap:.14rem;overflow:hidden}
+.conference-list .directory-heading{display:flex;align-items:baseline;gap:.48rem;min-width:0;flex-wrap:wrap}
+.conference-list .directory-abbr{font:800 .96rem 'JetBrains Mono',monospace;letter-spacing:.035em;color:#ff55ce;line-height:1.2}
+.conference-list .directory-year{font:500 .68rem 'JetBrains Mono',monospace;color:#d7cfdf;white-space:nowrap}
+.conference-list .directory-name{display:block;font:700 .74rem Georgia,serif;line-height:1.22;color:#eee8f3;overflow-wrap:anywhere}
+.conference-list .directory-meta{display:block;color:#b9b1c2;font:500 .65rem 'JetBrains Mono',monospace;margin-top:.08rem;line-height:1.3}
+.conference-list .directory-arrow{align-self:center}
+@media(max-width:700px){
+ .conference-list button{grid-template-columns:36px minmax(0,1fr) 16px;padding:.82rem .5rem;gap:.58rem}
+ .conference-list .directory-icon{font-size:1.35rem}
+ .conference-list .directory-abbr{font-size:1rem}
+ .conference-list .directory-year{font-size:.7rem}
+ .conference-list .directory-name{font-size:.78rem;line-height:1.25}
+ .conference-list .directory-meta{font-size:.66rem}
+}
 </style>
 </head>
 <body>
@@ -755,7 +781,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  function renderList(filter=''){
   const list=document.getElementById('conference-list');if(!list)return;
   const f=filter.trim().toLowerCase();const items=sorted().filter(v=>(v.name+' '+v.city+' '+v.abbr+' '+v.year+' '+v.status).toLowerCase().includes(f));
-  list.innerHTML=items.length?items.map(v=>`<button type="button" data-venue="${v.id}" aria-pressed="${v.id===activeId?'true':'false'}"><span class="directory-icon">${v.icon}</span><span class="directory-copy"><span class="directory-abbr">${esc(v.abbr)}</span><span class="directory-name">${esc(v.name)}</span><span class="directory-meta">${esc(v.year)} · ${esc(v.city)} · ${esc(v.status)}</span></span><span class="directory-arrow">›</span></button>`).join(''):'<p class="directory-empty">No conferences match that search.</p>';
+  list.innerHTML=items.length?items.map(v=>`<button type="button" data-venue="${v.id}" aria-pressed="${v.id===activeId?'true':'false'}"><span class="directory-icon">${v.icon}</span><span class="directory-copy"><span class="directory-heading"><span class="directory-abbr">${esc(v.abbr)}</span><span class="directory-year">${esc(v.year)}</span></span><span class="directory-name">${esc(v.name)}</span><span class="directory-meta">${esc(v.city)}</span></span><span class="directory-arrow">›</span></button>`).join(''):'<p class="directory-empty">No conferences match that search.</p>';
   list.querySelectorAll('button[data-venue]').forEach(b=>b.addEventListener('click',()=>selectVenue(b.dataset.venue,true)));
  }
  function renderDetail(v){
@@ -794,7 +820,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    L.imageOverlay(rainbowMapImage,worldBounds,{opacity:1,interactive:false}).addTo(map);
    const initialBounds=mobileMap?[[-55,-170],[78,38]]:worldBounds;
    map.fitBounds(initialBounds,{padding:mobileMap?[8,8]:[8,8],maxZoom:mobileMap?1.05:1.5,animate:false});
-   venues.forEach((v,i)=>{const c=palette[i%palette.length];const icon=L.divIcon({className:'',html:`<span class="conference-pin" style="--pin-gradient:radial-gradient(circle at 32% 25%,${c[0]},${c[1]} 75%);--pin-glow:${c[2]}"><span class="conference-pin-inner"><span class="conference-pin-symbol">${v.icon}</span><span class="conference-pin-label">${esc(v.abbr)}</span></span></span>`,iconSize:mobileMap?[34,44]:[42,54],iconAnchor:mobileMap?[17,42]:[21,52]});const marker=L.marker([v.lat,v.lng],{icon}).addTo(map);marker.bindTooltip(`${v.abbr} · ${v.city}`,{direction:'top',offset:[0,-13],className:'conference-tooltip'});marker.on('click',()=>selectVenue(v.id,false));markers.set(v.id,marker);});
+   venues.forEach((v,i)=>{const c=palette[i%palette.length];const icon=L.divIcon({className:'',html:`<span class="conference-pin" style="--pin-gradient:radial-gradient(circle at 32% 25%,${c[0]},${c[1]} 75%);--pin-glow:${c[2]}"><span class="conference-pin-inner"><span class="conference-pin-symbol">${v.icon}</span><span class="conference-pin-label">${esc(v.abbr)}</span></span></span>`,iconSize:mobileMap?[38,48]:[42,52],iconAnchor:mobileMap?[19,48]:[21,52]});const marker=L.marker([v.lat,v.lng],{icon}).addTo(map);marker.bindTooltip(`${v.abbr} · ${v.city}`,{direction:'top',offset:[0,-13],className:'conference-tooltip'});marker.on('click',()=>selectVenue(v.id,false));markers.set(v.id,marker);});
    document.getElementById('conference-search')?.addEventListener('input',e=>renderList(e.target.value));
    renderList();
   }
@@ -803,105 +829,3 @@ document.addEventListener('DOMContentLoaded',()=>{
 })();
 </script>
 </body></html>
-
-/* V19: unified hot-pink identity and compact dimensional conference pins */
-:root{--pink:#ff20b9;}
-.conference-pin{width:46px;height:46px;border-width:2px;box-shadow:0 3px 0 #2c153c,0 6px 12px #000b,0 0 12px var(--pin-glow);}
-.conference-pin-symbol{font-size:17px;line-height:1;}
-.conference-pin-label{font-size:8px;letter-spacing:-.04em;}
-.conference-pin.selected{transform:rotate(-45deg) scale(1.14);}
-@media(max-width:700px){
-  .conference-pin{width:38px;height:38px;}
-  .conference-pin-symbol{font-size:15px;}
-  .conference-pin-label{font-size:7px;}
-}
-
-/* V20: conference directory hierarchy — abbreviation first, title second */
-.conference-list button{grid-template-columns:38px minmax(0,1fr) auto;gap:.65rem;padding:.78rem .5rem;}
-.conference-list .directory-icon{font-size:1.55rem;}
-.conference-list .directory-copy{display:flex;flex-direction:column;min-width:0;gap:.12rem;}
-.conference-list .directory-abbr{font:800 .92rem 'JetBrains Mono',monospace;letter-spacing:.035em;color:#ff55ce;line-height:1.2;}
-.conference-list .directory-name{font:500 .76rem Georgia,serif;line-height:1.25;color:#eee8f3;}
-.conference-list .directory-meta{font-size:.65rem;line-height:1.35;margin-top:.12rem;color:#c5bdce;}
-@media(max-width:700px){
- .conference-list button{grid-template-columns:42px minmax(0,1fr) auto;padding:.9rem .55rem;gap:.7rem;}
- .conference-list .directory-icon{font-size:1.65rem;}
- .conference-list .directory-abbr{font-size:1rem;}
- .conference-list .directory-name{font-size:.82rem;line-height:1.3;}
- .conference-list .directory-meta{font-size:.68rem;}
-}
-
-/* V21: refined metallic pushpins, compact conference directory, updated home logo */
-.conference-pin{
-  position:relative;
-  width:42px;height:48px;
-  border:2px solid rgba(255,255,255,.95);
-  border-radius:50%;
-  transform:none;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--pin-gradient);
-  box-shadow:inset 0 2px 5px #ffffffb8,inset 0 -5px 8px #09051288,
-             0 3px 5px #000c,0 0 13px var(--pin-glow);
-  color:#fff;overflow:visible;
-}
-.conference-pin:before{
-  content:"";position:absolute;inset:3px 5px auto;height:42%;
-  border-radius:50%;background:linear-gradient(180deg,#ffffffa8,#ffffff00);
-  pointer-events:none;
-}
-.conference-pin:after{
-  content:"";position:absolute;left:50%;top:calc(100% - 5px);
-  width:0;height:0;transform:translateX(-50%);
-  border-left:5px solid transparent;border-right:5px solid transparent;
-  border-top:14px solid #c9cbd4;
-  filter:drop-shadow(1px 2px 1px #000c);
-}
-.conference-pin-inner{
-  position:relative;z-index:1;transform:none;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:1px;text-shadow:0 1px 3px #000,0 0 4px #000;
-}
-.conference-pin-symbol{font-size:16px;line-height:1;filter:drop-shadow(0 1px 2px #0009);}
-.conference-pin-label{font:800 7px 'JetBrains Mono',monospace;line-height:1.05;letter-spacing:-.04em;max-width:38px;text-align:center;}
-.conference-pin.selected{
-  transform:translateY(-3px) scale(1.13);
-  outline:2px solid #fff;outline-offset:3px;filter:brightness(1.15);
-  z-index:1000!important;
-}
-.leaflet-marker-icon:has(.conference-pin.selected){z-index:1000!important;}
-/* Directory: abbreviation/year first, conference name secondary, metadata last. */
-.conference-directory{min-width:0;}
-.conference-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ff36c9 #17101e;}
-.conference-list button{
-  grid-template-columns:34px minmax(0,1fr) auto;
-  align-items:center;gap:.55rem;padding:.68rem .42rem;
-}
-.conference-list .directory-icon{font-size:1.25rem;}
-.conference-list .directory-copy{display:flex;flex-direction:column;min-width:0;gap:.12rem;}
-.conference-list .directory-abbr{
-  display:block;font:800 .88rem 'JetBrains Mono',monospace;
-  color:#ff55ce;letter-spacing:.025em;line-height:1.2;
-}
-.conference-list .directory-name{
-  display:block;font:500 .72rem Georgia,serif;color:#e7e0ec;
-  line-height:1.22;overflow-wrap:anywhere;
-}
-.conference-list .directory-meta{
-  display:block;font:500 .61rem 'JetBrains Mono',monospace;
-  color:#bdb4c8;line-height:1.3;margin-top:.1rem;
-}
-.conference-list button[aria-pressed="true"]{
-  border:1px solid #ff55ce;border-radius:8px;
-  background:linear-gradient(90deg,#ff20b933,#26dfe91c);
-  box-shadow:0 0 12px #ff35c944;
-}
-@media(max-width:700px){
-  .conference-pin{width:34px;height:40px;}
-  .conference-pin:after{border-left-width:4px;border-right-width:4px;border-top-width:11px;}
-  .conference-pin-symbol{font-size:13px;}
-  .conference-pin-label{font-size:6px;max-width:30px;}
-  .conference-list button{grid-template-columns:36px minmax(0,1fr) auto;padding:.78rem .45rem;}
-  .conference-list .directory-abbr{font-size:.92rem;}
-  .conference-list .directory-name{font-size:.76rem;}
-  .conference-list .directory-meta{font-size:.63rem;}
-}
