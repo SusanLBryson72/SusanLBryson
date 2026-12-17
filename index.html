@@ -735,8 +735,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   {id:'asa-honolulu-2025',abbr:'ASA',short:'ASA',name:'Acoustical Society of America Conference',year:'2025',city:'Honolulu, Hawaiʻi',lat:21.3099,lng:-157.8581,icon:'🌺',status:'Presented',format:'Poster presentation',events:[{title:'An acoustic analysis of Peninsular Spanish',format:'Poster presentation'}]},
   {id:'aatsp-lisbon-2027',abbr:'AATSP',short:'AATSP',name:'109th Conference of the American Association of Teachers of Spanish and Portuguese',year:'2027',city:'Lisbon, Portugal',lat:38.7223,lng:-9.1393,icon:'🏰',status:'Accepted',format:'Conference presentation',events:[{title:'Annual Student Best Practices Session',format:'Conference presentation',status:'Accepted'}]},
   {id:'asfla-nicosia-2022',abbr:'ASFLA',short:'ASFLA',name:'Advances in Second/Foreign Language Acquisition',year:'2022',city:'Nicosia, Cyprus',lat:35.1856,lng:33.3823,icon:'🏛️',status:'Presented',format:'Conference presentation',events:[{title:'Creak and intonation in L2 Spanish',format:'Conference presentation',coauthors:'Carolina González, Gabrielle R. Isgar, Gabrielle Byrd, and collaborators'}]},
-  {id:'casp-madison-2022',abbr:'CA',short:'Current Approaches',name:'Current Approaches to Spanish and Portuguese Second Language Phonology',year:'2022',city:'Madison, Wisconsin',lat:43.0731,lng:-89.4012,icon:'🏛️',status:'Presented',format:'Conference presentations',events:[{title:'Creaky voice in L2 Spanish',format:'Conference presentation',coauthors:'Carolina González, Gabrielle R. Isgar, David Bates, Gabrielle Byrd, and Caroline Weissglass'},{title:'Have you warmed up yet? Coaching alveolar trill production with techniques from speech pathology',format:'Conference presentation',coauthors:'Gabrielle R. Isgar'}]},
-  {id:'casp-raleigh-2024',abbr:'CA',short:'Current Approaches',name:'Current Approaches to Spanish and Portuguese Second Language Phonology',year:'2024',city:'Raleigh, North Carolina',lat:35.7796,lng:-78.6382,icon:'⛰️',status:'Presented',format:'Conference presentation',events:[{title:'Proactive prosody: A novel blend of techniques for mastering Spanish intonation',format:'Conference presentation'}]},
+  {id:'casp-madison-2022',abbr:'CASPSLaP',short:'CASPSLaP',name:'Current Approaches to Spanish and Portuguese Second Language Phonology',year:'2022',city:'Madison, Wisconsin',lat:43.0731,lng:-89.4012,icon:'🏛️',status:'Presented',format:'Conference presentations',events:[{title:'Creaky voice in L2 Spanish',format:'Conference presentation',coauthors:'Carolina González, Gabrielle R. Isgar, David Bates, Gabrielle Byrd, and Caroline Weissglass'},{title:'Have you warmed up yet? Coaching alveolar trill production with techniques from speech pathology',format:'Conference presentation',coauthors:'Gabrielle R. Isgar'}]},
+  {id:'casp-raleigh-2024',abbr:'IGNITE',short:'IGNITE',name:'Ignite session · Current Approaches to Spanish and Portuguese Second Language Phonology',year:'2024',city:'Raleigh, North Carolina',lat:35.7796,lng:-78.6382,icon:'⛰️',status:'Presented',format:'Conference presentation',events:[{title:'Proactive prosody: A novel blend of techniques for mastering Spanish intonation',format:'Conference presentation'}]},
   {id:'cife-vigo-2023',abbr:'CIFE',short:'CIFE',name:'Congreso Internacional de Fonética Experimental',year:'2023',city:'Vigo, Galicia, Spain',lat:42.2406,lng:-8.7207,icon:'🌾',status:'Presented',format:'Conference presentation',events:[{title:'Spectral and spectrographic analysis of phonation in Spanish vowels',format:'Conference presentation',coauthors:'Carolina González and Gabrielle R. Isgar'}]},
   {id:'florida-psycholinguistics-2025',abbr:'FPM',short:'FPM',name:'Florida Psycholinguistics Meeting',year:'2025',city:'Tallahassee, Florida',lat:30.4383,lng:-84.2807,icon:'🧠',status:'Presented',format:'Conference presentation',events:[{title:'The intonation of wh-questions in Basque Spanish',format:'Conference presentation',coauthors:'Carolina González and Lara Reglero'}]},
   {id:'hls-tucson-2025',abbr:'HLS',short:'HLS',name:'Hispanic Linguistics Symposium',year:'2025',city:'Tucson, Arizona',lat:32.2226,lng:-110.9747,icon:'🌵',status:'Presented',format:'Conference presentation',events:[{title:'The intonation of wh-questions in Basque Spanish',format:'Conference presentation',coauthors:'Carolina González and Lara Reglero'}]},
@@ -755,7 +755,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  function renderList(filter=''){
   const list=document.getElementById('conference-list');if(!list)return;
   const f=filter.trim().toLowerCase();const items=sorted().filter(v=>(v.name+' '+v.city+' '+v.abbr+' '+v.year+' '+v.status).toLowerCase().includes(f));
-  list.innerHTML=items.length?items.map(v=>`<button type="button" data-venue="${v.id}" aria-pressed="${v.id===activeId?'true':'false'}"><span class="directory-icon">${v.icon}</span><span><span class="directory-name">${esc(v.name)}</span><span class="directory-meta">${esc(v.year)} · ${esc(v.city)} · ${esc(v.status)}</span></span><span class="directory-arrow">›</span></button>`).join(''):'<p class="directory-empty">No conferences match that search.</p>';
+  list.innerHTML=items.length?items.map(v=>`<button type="button" data-venue="${v.id}" aria-pressed="${v.id===activeId?'true':'false'}"><span class="directory-icon">${v.icon}</span><span class="directory-copy"><span class="directory-abbr">${esc(v.abbr)}</span><span class="directory-name">${esc(v.name)}</span><span class="directory-meta">${esc(v.year)} · ${esc(v.city)} · ${esc(v.status)}</span></span><span class="directory-arrow">›</span></button>`).join(''):'<p class="directory-empty">No conferences match that search.</p>';
   list.querySelectorAll('button[data-venue]').forEach(b=>b.addEventListener('click',()=>selectVenue(b.dataset.venue,true)));
  }
  function renderDetail(v){
@@ -814,4 +814,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   .conference-pin{width:38px;height:38px;}
   .conference-pin-symbol{font-size:15px;}
   .conference-pin-label{font-size:7px;}
+}
+
+/* V20: conference directory hierarchy — abbreviation first, title second */
+.conference-list button{grid-template-columns:38px minmax(0,1fr) auto;gap:.65rem;padding:.78rem .5rem;}
+.conference-list .directory-icon{font-size:1.55rem;}
+.conference-list .directory-copy{display:flex;flex-direction:column;min-width:0;gap:.12rem;}
+.conference-list .directory-abbr{font:800 .92rem 'JetBrains Mono',monospace;letter-spacing:.035em;color:#ff55ce;line-height:1.2;}
+.conference-list .directory-name{font:500 .76rem Georgia,serif;line-height:1.25;color:#eee8f3;}
+.conference-list .directory-meta{font-size:.65rem;line-height:1.35;margin-top:.12rem;color:#c5bdce;}
+@media(max-width:700px){
+ .conference-list button{grid-template-columns:42px minmax(0,1fr) auto;padding:.9rem .55rem;gap:.7rem;}
+ .conference-list .directory-icon{font-size:1.65rem;}
+ .conference-list .directory-abbr{font-size:1rem;}
+ .conference-list .directory-name{font-size:.82rem;line-height:1.3;}
+ .conference-list .directory-meta{font-size:.68rem;}
 }
