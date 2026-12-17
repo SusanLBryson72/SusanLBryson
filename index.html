@@ -494,21 +494,35 @@ header:after{content:'';display:block;height:2px;width:100%;background:linear-gr
 }
 
 
-/* Interactive conference map */
+/* Interactive conference map: charcoal, hand-drawn-inspired geography, neon pushpins */
 .conference-map-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.85fr);gap:1rem;align-items:stretch}
-#conference-map{height:520px;min-height:380px;width:100%;border:1px solid #dedbe8;border-radius:16px;overflow:hidden;background:#e9edf1;z-index:0}
-.conference-detail{background:#fff;border:1px solid #e6e2ef;border-radius:16px;padding:1.35rem;min-height:260px;box-shadow:0 8px 24px rgba(20,16,40,.04)}
-.conference-detail .event-entry{padding:.9rem 0;border-top:1px solid #ece9f2}
+#conference-map{height:520px;min-height:380px;width:100%;border:1px solid rgba(255,48,190,.65);border-radius:16px;overflow:hidden;background:#09090d;z-index:0;box-shadow:0 0 22px rgba(255,35,190,.12)}
+#conference-map .leaflet-tile-pane{filter:grayscale(1) invert(.86) contrast(1.35) brightness(.72)}
+#conference-map .leaflet-control-attribution{background:rgba(8,8,14,.78);color:#a9a4b5}
+#conference-map .leaflet-control-attribution a{color:#ff55d4}
+#conference-map .leaflet-control-zoom a{background:#17131f;color:#ff65dc;border-color:#563052}
+.conference-detail{background:linear-gradient(145deg,#17131f,#0c0b12 72%);color:#f7f1fb;border:1px solid rgba(194,58,255,.65);border-radius:16px;padding:1.35rem;min-height:260px;box-shadow:0 0 24px rgba(183,49,255,.12)}
+.conference-detail .tag{color:#ff65d9}
+.conference-detail .event-entry{padding:.9rem 0;border-top:1px solid rgba(255,255,255,.13)}
 .conference-detail .event-entry:first-of-type{margin-top:1rem}
-.conference-detail .event-title{font-weight:650;color:#171720;line-height:1.35}
-.conference-detail .event-meta{font-size:.78rem;color:#666276;margin-top:.3rem;line-height:1.5}
-.conference-detail .event-mode{display:inline-block;margin-top:.45rem;font:500 .62rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#5b4fb3}
-.conference-pin{display:flex;align-items:center;justify-content:center;min-width:42px;height:29px;padding:0 7px;border:2px solid #fff;border-radius:8px;background:#15151e;color:#fff;font:700 10px 'JetBrains Mono',monospace;box-shadow:0 2px 9px rgba(0,0,0,.28);white-space:nowrap}
-.conference-pin.remote{background:#8b4b12;border-style:dashed}
-.map-legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#15151e;margin-right:5px;vertical-align:middle}
-.map-legend-dot.remote{background:#8b4b12}
-.leaflet-tooltip.conference-tooltip{border:0;border-radius:8px;background:#171720;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:12px;padding:7px 10px}
-.leaflet-tooltip.conference-tooltip:before{border-top-color:#171720}
+.conference-detail .event-title{font-weight:650;color:#fff;line-height:1.35}
+.conference-detail .event-meta{font-size:.78rem;color:#bcb4c8;margin-top:.3rem;line-height:1.5}
+.conference-detail .event-mode{display:inline-block;margin-top:.45rem;font:500 .62rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#66e8ef}
+.conference-hero{display:flex;align-items:center;gap:.85rem;padding:.9rem;margin:-.15rem 0 1rem;border:1px solid rgba(255,70,204,.35);border-radius:13px;background:radial-gradient(circle at 15% 20%,rgba(255,48,190,.22),transparent 45%),linear-gradient(120deg,rgba(130,54,255,.15),rgba(0,0,0,.1))}
+.conference-hero-icon{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border-radius:50%;font-size:2rem;background:#09090f;border:1px solid #ff57d4;box-shadow:0 0 16px rgba(255,55,200,.38)}
+.conference-hero-kicker{font:600 .62rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:#70e7ef}
+.conference-hero-title{font-family:Georgia,serif;font-size:1.25rem;color:#fff;line-height:1.2;margin-top:.2rem}
+.conference-pin-wrap{position:relative;width:62px;height:65px}
+.conference-pin{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;width:43px;height:43px;border-radius:50% 50% 50% 0;transform:translateX(-50%) rotate(-45deg);border:2px solid #ffd9fb;background:radial-gradient(circle at 35% 28%,#ff9bea 0,#ff31bd 35%,#9a087e 72%,#420b50 100%);color:#fff;box-shadow:0 4px 0 #4b124a,0 7px 14px rgba(0,0,0,.7),0 0 14px rgba(255,35,190,.55);white-space:nowrap}
+.conference-pin .pin-symbol,.conference-pin .pin-label{transform:rotate(45deg);text-shadow:0 1px 3px #2b082b}
+.conference-pin .pin-symbol{font-size:13px;line-height:1}
+.conference-pin .pin-label{font:700 8px 'JetBrains Mono',monospace;line-height:1}
+.conference-pin.remote{background:radial-gradient(circle at 35% 28%,#a5fbff 0,#23d9e8 38%,#087c9b 75%,#07394e 100%);border-color:#d4ffff;box-shadow:0 4px 0 #07506b,0 7px 14px rgba(0,0,0,.7),0 0 14px rgba(35,217,232,.48)}
+.conference-pin.remote .pin-symbol,.conference-pin.remote .pin-label{color:#041d2b}
+.map-legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff39c3;margin-right:5px;vertical-align:middle;box-shadow:0 0 8px #ff39c3}
+.map-legend-dot.remote{background:#29dbe8;box-shadow:0 0 8px #29dbe8}
+.leaflet-tooltip.conference-tooltip{border:1px solid #ff4dce;border-radius:8px;background:#111018;color:#fff;box-shadow:0 0 14px rgba(255,45,196,.3);font-size:12px;padding:7px 10px}
+.leaflet-tooltip.conference-tooltip:before{border-top-color:#ff4dce}
 @media(max-width:850px){.conference-map-layout{grid-template-columns:1fr}#conference-map{height:430px;min-height:350px}.conference-detail{min-height:0}}
 </style>
 </head>
@@ -661,10 +675,14 @@ document.addEventListener('DOMContentLoaded',()=>{
  ];
  let map=null;
  function escapeHtml(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ const destinationIcons={honolulu:'🌺',sf:'🌉',la:'✦',mallorca:'☀',sansebastian:'🌊',vigo:'✧',lisbon:'✦',nicosia:'⌁',tucson:'☼',tallahassee:'✺',raleigh:'✧',madison:'✧'};
+ const destinationNames={honolulu:'Hawaiʻi',sf:'San Francisco',la:'Los Angeles',mallorca:'Mallorca',sansebastian:'San Sebastián',vigo:'Galicia',lisbon:'Lisbon',nicosia:'Cyprus',tucson:'Tucson',tallahassee:'Tallahassee',raleigh:'Raleigh',madison:'Madison'};
  function showVenue(v){
   const panel=document.getElementById('conference-detail');if(!panel)return;
+  const icon=destinationIcons[v.id]||'✦';
+  const place=destinationNames[v.id]||v.city;
   const entries=v.events.map(e=>`<article class="event-entry"><p class="event-title">${escapeHtml(e.title)}</p><p class="event-meta">${escapeHtml(e.year)} · ${escapeHtml(e.name)}${e.date?' · '+escapeHtml(e.date):''}</p><p class="event-meta">${escapeHtml(e.format)}${e.coauthors?' · '+escapeHtml(e.coauthors):''}</p>${e.status?`<span class="event-mode">${escapeHtml(e.status)}</span>`:''}${e.mode?`<span class="event-mode">${escapeHtml(e.mode)}</span>`:''}</article>`).join('');
-  panel.innerHTML=`<p class="tag">${v.remote?'Remote participation':'Conference location'}</p><h3 class="serif text-2xl font-semibold mt-2">${escapeHtml(v.city)}</h3>${entries}<p class="text-slate-500 text-xs mt-3">Presentation media can be added to this location as it becomes available.</p>`;
+  panel.innerHTML=`<div class="conference-hero"><div class="conference-hero-icon" aria-hidden="true">${icon}</div><div><p class="conference-hero-kicker">${v.remote?'Remote participation':'Conference destination'}</p><h3 class="conference-hero-title">${escapeHtml(place)}</h3><p class="event-meta">${escapeHtml(v.city)}</p></div></div>${entries}<p class="event-meta mt-3">Photos, posters, and presentation materials can be added here as they become available.</p>`;
  }
  window.initConferenceMap=function(){
   const el=document.getElementById('conference-map');if(!el||!window.L)return;
@@ -672,7 +690,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    map=L.map(el,{scrollWheelZoom:false,worldCopyJump:true}).setView([27,5],2);
    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
    venues.forEach(v=>{
-    const icon=L.divIcon({className:'',html:`<span class="conference-pin ${v.remote?'remote':''}">${escapeHtml(v.abbr)}</span>`,iconSize:[48,34],iconAnchor:[24,17]});
+    const symbol=destinationIcons[v.id]||'✦';const icon=L.divIcon({className:'',html:`<span class="conference-pin-wrap"><span class="conference-pin ${v.remote?'remote':''}"><span class="pin-symbol">${symbol}</span><span class="pin-label">${escapeHtml(v.abbr)}</span></span></span>`,iconSize:[62,65],iconAnchor:[31,57]});
     const marker=L.marker([v.lat,v.lng],{icon}).addTo(map);
     marker.bindTooltip(`${v.events[0].name} · ${v.events[0].year}`,{direction:'top',offset:[0,-13],className:'conference-tooltip'});
     marker.on('click',()=>showVenue(v));
