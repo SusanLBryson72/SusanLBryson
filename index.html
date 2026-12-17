@@ -783,6 +783,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   const f=filter.trim().toLowerCase();const items=sorted().filter(v=>(v.name+' '+v.city+' '+v.abbr+' '+v.year+' '+v.status).toLowerCase().includes(f));
   list.innerHTML=items.length?items.map(v=>`<button type="button" data-venue="${v.id}" aria-pressed="${v.id===activeId?'true':'false'}"><span class="directory-icon">${v.icon}</span><span class="directory-copy"><span class="directory-heading"><span class="directory-abbr">${esc(v.abbr)}</span><span class="directory-year">${esc(v.year)}</span></span><span class="directory-name">${esc(v.name)}</span><span class="directory-meta">${esc(v.city)}</span></span><span class="directory-arrow">›</span></button>`).join(''):'<p class="directory-empty">No conferences match that search.</p>';
   list.querySelectorAll('button[data-venue]').forEach(b=>b.addEventListener('click',()=>selectVenue(b.dataset.venue,true)));
+  if(activeId){
+    const selected=list.querySelector(`button[data-venue="${activeId}"]`);
+    if(selected) selected.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
  }
  function renderDetail(v){
   const panel=document.getElementById('conference-detail');if(!panel)return;
@@ -799,7 +803,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   markers.forEach((m,key)=>{
     const el=m.getElement()?.querySelector('.conference-pin');
     if(el){el.classList.toggle('selected',key===id);el.classList.toggle('dimmed',key!==id);}
-    if(key===id){m.setZIndexOffset(1000);if(!m.isTooltipOpen())m.openTooltip();}
+    if(key===id){m.setZIndexOffset(1000);m.closeTooltip();}
     else{m.setZIndexOffset(0);m.closeTooltip();}
   });
   if(map&&zoom){
@@ -820,7 +824,19 @@ document.addEventListener('DOMContentLoaded',()=>{
    L.imageOverlay(rainbowMapImage,worldBounds,{opacity:1,interactive:false}).addTo(map);
    const initialBounds=mobileMap?[[-55,-170],[78,38]]:worldBounds;
    map.fitBounds(initialBounds,{padding:mobileMap?[8,8]:[8,8],maxZoom:mobileMap?1.05:1.5,animate:false});
-   venues.forEach((v,i)=>{const c=palette[i%palette.length];const icon=L.divIcon({className:'',html:`<span class="conference-pin" style="--pin-gradient:radial-gradient(circle at 32% 25%,${c[0]},${c[1]} 75%);--pin-glow:${c[2]}"><span class="conference-pin-inner"><span class="conference-pin-symbol">${v.icon}</span><span class="conference-pin-label">${esc(v.abbr)}</span></span></span>`,iconSize:mobileMap?[38,48]:[42,52],iconAnchor:mobileMap?[19,48]:[21,52]});const marker=L.marker([v.lat,v.lng],{icon}).addTo(map);marker.bindTooltip(`${v.abbr} · ${v.city}`,{direction:'top',offset:[0,-13],className:'conference-tooltip'});marker.on('click',()=>selectVenue(v.id,false));markers.set(v.id,marker);});
+   venues.forEach((v,i)=>{const c=palette[i%palette.length];const icon=L.divIcon({className:'',html:`<span class="conference-pin" style="--pin-gradient:radial-gradient(circle at 32% 25%,${c[0]},${c[1]} 75%);--pin-glow:${c[2]}"><span class="conference-pin-inner"><span class="conference-pin-symbol">${v.icon}</span><span class="conference-pin-label">${esc(v.abbr)}</span></span></span>`,iconSize:mobileMap?[38,48]:[42,52],iconAnchor:mobileMap?[19,48]:[21,52]});const marker=L.marker([v.lat,v.lng],{icon}).addTo(map);marker.bindTooltip(`${v.abbr} · ${v.city}`,{direction:'top',offset:[0,-10],className:'conference-tooltip',permanent:false,sticky:false,opacity:.96});marker.on('click',()=>selectVenue(v.id,false));markers.set(v.id,marker);});
+   const directory=document.getElementById('conference-list');
+   if(directory&&!directory.dataset.loopScroll){
+    directory.dataset.loopScroll='1';
+    directory.addEventListener('wheel',e=>{
+      if(directory.scrollHeight<=directory.clientHeight+2)return;
+      const atTop=directory.scrollTop<=0;
+      const atBottom=directory.scrollTop+directory.clientHeight>=directory.scrollHeight-2;
+      if((atBottom&&e.deltaY>0)||(atTop&&e.deltaY<0)){
+        directory.scrollTop=atBottom?1:directory.scrollHeight-directory.clientHeight-1;
+      }
+    },{passive:true});
+   }
    document.getElementById('conference-search')?.addEventListener('input',e=>renderList(e.target.value));
    renderList();
   }
@@ -828,4 +844,4 @@ document.addEventListener('DOMContentLoaded',()=>{
  };
 })();
 </script>
-</body></html>
+</body></html>\n
