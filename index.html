@@ -756,6 +756,127 @@ body > header .desktop-nav .navbtn {
   body > header .desktop-nav .navbtn { font-size: .9rem !important; }
 }
 
+
+
+/* V4 navigation correction: persistent, compact, site-wide navigation. */
+html { scroll-padding-top: 86px !important; }
+body { padding-top: 84px !important; }
+body > header {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: 0 !important;
+  width: 100% !important;
+  z-index: 2147483000 !important;
+  transform: none !important;
+  isolation: isolate !important;
+  background: rgba(16,16,20,.985) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+body > header > .wrap {
+  width: 100% !important;
+  max-width: 1500px !important;
+  height: 82px !important;
+  min-height: 82px !important;
+  margin: 0 auto !important;
+  padding: 0 clamp(16px,2vw,30px) !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: clamp(16px,2vw,28px) !important;
+}
+/* Keep the existing signature/waveform artwork and its established dimensions. */
+body > header .nav-brand {
+  display: flex !important;
+  flex: 0 0 230px !important;
+  width: 230px !important;
+  min-width: 190px !important;
+  height: 58px !important;
+  align-items: center !important;
+  overflow: visible !important;
+}
+body > header .desktop-nav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(12px,1.35vw,22px) !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
+body > header .desktop-nav .navbtn {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: .55rem 0 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  text-align: center !important;
+  font-size: clamp(.78rem,.88vw,.94rem) !important;
+  line-height: 1.15 !important;
+}
+/* Home is represented by the unchanged Susan L. Bryson signature on every page. */
+body.home-active > header .desktop-nav [data-page="home"],
+body.home-active > header #mobileNav button:first-child { display: inline-flex !important; }
+body:not(.home-active) > header .desktop-nav [data-page="home"],
+body:not(.home-active) > header #mobileNav button:first-child { display: none !important; }
+body.home-active > header .nav-brand { display: flex !important; }
+/* Center the caption relative to the portrait itself, not the wider grid column. */
+.home-intro-grid .hero-photo {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-self: center !important;
+  text-align: center !important;
+}
+.home-intro-grid .about-portrait-link {
+  display: block !important;
+  width: min(330px,75vw) !important;
+  margin: 0 auto !important;
+}
+.home-intro-grid .portrait {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+.home-intro-grid .about-photo-link {
+  display: block !important;
+  width: min(330px,75vw) !important;
+  max-width: 100% !important;
+  margin: .7rem auto 0 !important;
+  text-align: center !important;
+  align-self: center !important;
+}
+@media (max-width: 1120px) {
+  body > header > .wrap { gap: 12px !important; }
+  body > header .nav-brand { flex-basis: 190px !important; width: 190px !important; min-width: 170px !important; }
+  body > header .desktop-nav { gap: 11px !important; }
+  body > header .desktop-nav .navbtn { font-size: .78rem !important; }
+}
+@media (max-width: 900px) {
+  body { padding-top: 76px !important; }
+  body > header > .wrap { height: 76px !important; min-height: 76px !important; }
+  body > header .desktop-nav { display: none !important; }
+  body > header .mobile-toggle { display: block !important; margin-left: auto !important; }
+  body > header #mobileNav { display: none !important; }
+  body > header #mobileNav.open { display: grid !important; }
+  body > header .nav-brand { flex: 0 0 205px !important; width: 205px !important; }
+}
+@media (max-width: 640px) {
+  body > header .nav-brand { flex-basis: 180px !important; width: 180px !important; min-width: 0 !important; }
+  body > header .nav-brand .brand-lockup { max-width: 100% !important; }
+  .home-intro-grid .hero-photo { width: min(72vw,320px) !important; margin: 0 auto !important; }
+}
+
 </style>
 <!-- Susan L. Bryson academic website · working index build -->
 </head>
