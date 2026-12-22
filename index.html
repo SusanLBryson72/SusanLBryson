@@ -674,6 +674,88 @@ body { padding-top: 84px; }
 /* Keep the Home tab only on the homepage; the signature remains the home link elsewhere. */
 body:not(.home-active) .desktop-nav [data-page="home"],
 body:not(.home-active) #mobileNav button:first-child { display:none !important; }
+
+
+/* Index V3: persistent full navigation, single-line labels, centered portrait caption. */
+html { scroll-padding-top: 96px; }
+body > header {
+  position: fixed !important;
+  inset: 0 0 auto 0 !important;
+  width: 100% !important;
+  min-height: 82px !important;
+  z-index: 2147483000 !important;
+  display: block !important;
+  transform: none !important;
+  visibility: visible !important;
+  background: rgba(16,16,20,.985) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+body { padding-top: 82px !important; }
+body > header > .wrap {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 82px !important;
+  height: 82px !important;
+  padding-left: clamp(14px,2.2vw,36px) !important;
+  padding-right: clamp(14px,2.2vw,36px) !important;
+  gap: clamp(14px,2vw,32px) !important;
+}
+body > header .nav-brand { flex: 0 1 270px !important; min-width: 190px !important; }
+body > header .nav-brand img { max-width: 100% !important; }
+body > header .desktop-nav {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(10px,1.45vw,26px) !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
+body > header .desktop-nav .navbtn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  text-align: center !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  font-size: clamp(.82rem,1.05vw,1.02rem) !important;
+  line-height: 1.15 !important;
+}
+.about-photo-link {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: .7rem auto 0 !important;
+  text-align: center !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 1050px) {
+  body > header > .wrap { gap: 12px !important; }
+  body > header .nav-brand { flex-basis: 205px !important; min-width: 160px !important; }
+  body > header .desktop-nav { gap: 12px !important; }
+  body > header .desktop-nav .navbtn { font-size: .82rem !important; }
+}
+@media (max-width: 800px) {
+  body { padding-top: 76px !important; }
+  body > header { min-height: 76px !important; }
+  body > header > .wrap { min-height: 76px !important; height: 76px !important; }
+  body > header .desktop-nav {
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 18px !important;
+    scrollbar-width: none !important;
+  }
+  body > header .desktop-nav .navbtn { font-size: .9rem !important; }
+}
+
 </style>
 <!-- Susan L. Bryson academic website · working index build -->
 </head>
